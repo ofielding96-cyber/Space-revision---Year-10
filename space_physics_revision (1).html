@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AQA GCSE Space Physics — Revision</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04080f;
+    --surface: #0c1220;
+    --surface2: #111827;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #e8edf5;
+    --text-muted: #7a8aa0;
+    --text-dim: #4a5a70;
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --accent-glow: rgba(59,130,246,0.15);
+    --gold: #f59e0b;
+    --gold-light: #fcd34d;
+    --teal: #14b8a6;
+    --coral: #f97316;
+    --purple: #a78bfa;
+    --green: #4ade80;
+    --red: #f87171;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 10%, rgba(255,255,255,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 92% 65%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 5% 50%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 30% 90%, rgba(255,255,255,0.25) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 60% 55%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 18% 35%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 75%, rgba(255,255,255,0.35) 0%, transparent 100%),
+      radial-gradient(1px 1px at 48% 48%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 30%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(2px 2px at 15% 80%, rgba(180,200,255,0.2) 0%, transparent 100%),
+      radial-gradient(2px 2px at 65% 25%, rgba(180,200,255,0.15) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-top: 1rem;
+  }
+
+  .header-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+    opacity: 0.8;
+  }
+
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #e8edf5 0%, #93c5fd 50%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.75rem;
+  }
+
+  header p {
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  /* Nav */
+  nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    background: var(--surface);
+    padding: 6px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+
+  .nav-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .nav-btn:hover { color: var(--text); background: var(--surface2); }
+
+  .nav-btn.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(59,130,246,0.3);
+  }
+
+  .nav-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* Sections */
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Section titles */
+  .section-head { margin-bottom: 1.5rem; }
+  .section-head h2 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 4px; }
+  .section-head p { color: var(--text-muted); font-size: 14px; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--border2); }
+  .card h3 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+
+  .key-fact {
+    background: var(--accent-glow);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 13.5px;
+    color: var(--accent2);
+    line-height: 1.5;
+  }
+
+  .equation {
+    background: rgba(167,139,250,0.1);
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 15px;
+    color: var(--purple);
+    text-align: center;
+    letter-spacing: 0.03em;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .badge-blue { background: rgba(59,130,246,0.15); color: var(--accent2); border: 1px solid rgba(59,130,246,0.3); }
+  .badge-teal { background: rgba(20,184,166,0.12); color: var(--teal); border: 1px solid rgba(20,184,166,0.3); }
+  .badge-amber { background: rgba(245,158,11,0.12); color: var(--gold-light); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-purple { background: rgba(167,139,250,0.12); color: var(--purple); border: 1px solid rgba(167,139,250,0.3); }
+  .badge-coral { background: rgba(249,115,22,0.12); color: var(--coral); border: 1px solid rgba(249,115,22,0.3); }
+  .badge-green { background: rgba(74,222,128,0.1); color: var(--green); border: 1px solid rgba(74,222,128,0.25); }
+
+  /* Topic grid */
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .topic-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+    border-radius: var(--radius);
+  }
+
+  .topic-card:hover { border-color: var(--border2); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+
+  .topic-icon { font-size: 28px; margin-bottom: 10px; display: block; }
+  .topic-card h4 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+  .topic-card p { font-size: 12.5px; color: var(--text-muted); }
+  .topic-arrow { position: absolute; top: 1rem; right: 1rem; color: var(--text-dim); font-size: 18px; transition: transform 0.2s, color 0.2s; }
+  .topic-card:hover .topic-arrow { color: var(--accent2); transform: translateX(3px); }
+
+  /* Detail view */
+  .detail-view { display: none; }
+  .detail-view.active { display: block; animation: fadeIn 0.25s ease; }
+  .overview.hidden { display: none; }
+
+  .back-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-bottom: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .back-btn:hover { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 28px; margin-top: 6px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(to bottom, var(--accent), var(--purple)); opacity: 0.4; }
+
+  .tl-item { position: relative; margin-bottom: 18px; }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .tl-item:nth-child(2)::before { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+  .tl-item:nth-child(3)::before { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+  .tl-item:nth-child(4)::before { background: var(--coral); box-shadow: 0 0 8px var(--coral); }
+  .tl-item:nth-child(5)::before { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+
+  .tl-item h4 { font-family: 'Syne', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+  .tl-item p { font-size: 13px; color: var(--text-muted); }
+
+  /* Quiz */
+  .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+
+  .filter-btn {
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--border2); color: var(--text); }
+  .filter-btn.active { background: rgba(167,139,250,0.15); border-color: var(--purple); color: var(--purple); }
+
+  .start-btn {
+    padding: 11px 28px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.25);
+  }
+  .start-btn:hover { background: #2563eb; box-shadow: 0 4px 24px rgba(59,130,246,0.4); transform: translateY(-1px); }
+
+  .progress-track { background: var(--surface2); border-radius: 4px; height: 3px; margin-bottom: 2rem; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(to right, var(--accent), var(--purple)); border-radius: 4px; transition: width 0.4s ease; }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .q-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .q-num { font-size: 12px; color: var(--text-dim); font-family: 'Syne', sans-serif; font-weight: 600; letter-spacing: 0.05em; }
+  .q-text { font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 1.25rem; line-height: 1.55; }
+
+  .options { display: flex; flex-direction: column; gap: 8px; }
+
+  .option-btn {
+    text-align: left;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.18s;
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .option-letter {
+    display: inline-flex;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 1px solid var(--border2);
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.18s;
+  }
+
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-glow); }
+  .option-btn:hover:not(:disabled) .option-letter { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .option-btn.correct { background: rgba(74,222,128,0.1); border-color: var(--green); color: var(--text); }
+  .option-btn.correct .option-letter { background: var(--green); border-color: var(--green); color: #0a1a0a; }
+  .option-btn.incorrect { background: rgba(248,113,113,0.08); border-color: var(--red); }
+  .option-btn.incorrect .option-letter { background: var(--red); border-color: var(--red); color: #1a0a0a; }
+  .option-btn.reveal-correct { background: rgba(74,222,128,0.08); border-color: rgba(74,222,128,0.4); }
+  .option-btn.reveal-correct .option-letter { background: rgba(74,222,128,0.2); border-color: var(--green); color: var(--green); }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .feedback.correct { background: rgba(74,222,128,0.08); border: 1px solid rgba(74,222,128,0.2); color: #86efac; }
+  .feedback.incorrect { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.2); color: #fca5a5; }
+
+  .q-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; flex-wrap: wrap; gap: 10px; }
+
+  .score-display { font-size: 13.5px; color: var(--text-muted); }
+  .score-display strong { color: var(--text); font-weight: 600; }
+
+  .next-btn {
+    padding: 9px 22px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .next-btn:hover:not(:disabled) { background: #2563eb; }
+  .next-btn:disabled { background: var(--surface2); color: var(--text-dim); cursor: default; border: 1px solid var(--border); }
+
+  /* Results */
+  .results-screen {
+    text-align: center;
+    padding: 3rem 1rem;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .score-ring {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    flex-direction: column;
+    box-shadow: 0 0 40px rgba(59,130,246,0.2), inset 0 0 20px rgba(59,130,246,0.05);
+    position: relative;
+  }
+
+  .score-ring::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(59,130,246,0.15);
+  }
+
+  .score-big { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; color: var(--accent2); }
+  .score-label { font-size: 11px; color: var(--text-dim); font-family: 'Syne', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .results-screen h2 { font-family: 'Syne', sans-serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 8px; }
+  .results-screen .sub { color: var(--text-muted); font-size: 15px; margin-bottom: 2rem; max-width: 380px; margin-left: auto; margin-right: auto; }
+
+  .results-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .ghost-btn {
+    padding: 9px 22px;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ghost-btn:hover { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+
+  /* Equations */
+  .eq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+  .eq-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+  .eq-card h3 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .eq-card p { font-size: 13px; color: var(--text-muted); margin-top: 8px; line-height: 1.6; }
+  .eq-card ul { font-size: 13px; color: var(--text-muted); padding-left: 1.2rem; line-height: 2; }
+  .eq-card ul strong { color: var(--text); }
+
+  /* Glossary */
+  .glossary-search {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 11px 16px;
+    margin-bottom: 1.25rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .glossary-search:focus { border-color: var(--accent); }
+  .glossary-search::placeholder { color: var(--text-dim); }
+
+  .glossary-list {}
+  .glossary-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .glossary-item:last-child { border-bottom: none; }
+  .g-term { font-family: 'Syne', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--text); min-width: 160px; flex-shrink: 0; padding-top: 1px; }
+  .g-def { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
+  .g-tag { font-size: 10px; color: var(--text-dim); font-family: 'Syne', sans-serif; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 4px; display: block; }
+
+  /* Content lists */
+  .content-list { padding-left: 0; list-style: none; }
+  .content-list li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .content-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px; top: 6px; }
+
+  strong { color: var(--text); font-weight: 500; }
+
+  @media (max-width: 600px) {
+    .topic-grid { grid-template-columns: 1fr 1fr; }
+    .eq-grid { grid-template-columns: 1fr; }
+    .nav-btn span { display: none; }
+    .g-term { min-width: 120px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="header-eyebrow">AQA GCSE Physics · Paper 2</div>
+    <h1>Space Physics</h1>
+    <p>Interactive revision resource covering all topics for your end-of-unit test.</p>
+  </header>
+
+  <nav>
+    <button class="nav-btn active" onclick="showSection('topics')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      <span>Topics</span>
+    </button>
+    <button class="nav-btn" onclick="showSection('quiz')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Questions</span>
+    </button>
+    <button class="nav-btn" onclick="showSection('equations')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/><path d="M18 14l4 4-4 4"/></svg>
+      <span>Equations</span>
+    </button>
+    <button class="nav-btn" onclick="showSection('glossary')">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Key Terms</span>
+    </button>
+  </nav>
+
+  <!-- ===== TOPICS ===== -->
+  <div class="section active" id="section-topics">
+    <div class="section-head">
+      <h2>Topics</h2>
+      <p>Select a topic to start revising.</p>
+    </div>
+
+    <div class="overview" id="overview">
+      <div class="topic-grid">
+        <div class="topic-card" onclick="showTopic('solar')">
+          <span class="topic-icon">☀️</span>
+          <h4>Our solar system</h4>
+          <p>Planets, moons, asteroids, and orbital paths</p>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-card" onclick="showTopic('lifecycle')">
+          <span class="topic-icon">⭐</span>
+          <h4>Life cycle of stars</h4>
+          <p>From nebula to white dwarf or black hole</p>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-card" onclick="showTopic('universe')">
+          <span class="topic-icon">🌌</span>
+          <h4>The universe</h4>
+          <p>Galaxies, the Big Bang, and CMBR</p>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-card" onclick="showTopic('orbits')">
+          <span class="topic-icon">🪐</span>
+          <h4>Orbits &amp; gravity</h4>
+          <p>Circular motion, satellites, and orbital speed</p>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-card" onclick="showTopic('distance')">
+          <span class="topic-icon">📏</span>
+          <h4>Measuring space</h4>
+          <p>Light years, AU, and the scale of space</p>
+          <span class="topic-arrow">›</span>
+        </div>
+        <div class="topic-card" onclick="showTopic('redshift')">
+          <span class="topic-icon">🔴</span>
+          <h4>Red-shift &amp; Big Bang</h4>
+          <p>Evidence for an expanding universe</p>
+          <span class="topic-arrow">›</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Solar System -->
+    <div class="detail-view" id="detail-solar">
+      <button class="back-btn" onclick="closeTopic()">← All topics</button>
+      <span class="badge badge-amber">Our solar system</span>
+      <div class="card">
+        <h3>Structure of the solar system</h3>
+        <div class="key-fact">The Sun contains over 99% of the mass of the solar system. Gravity keeps all objects in orbit around it.</div>
+        <p style="margin-bottom:10px">The solar system contains:</p>
+        <ul class="content-list">
+          <li>The <strong>Sun</strong> — our star, at the centre</li>
+          <li><strong>8 planets</strong>: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune</li>
+          <li><strong>Dwarf planets</strong> (e.g. Pluto), moons, asteroids, and comets</li>
+          <li><strong>Asteroid belt</strong> — between Mars and Jupiter</li>
+        </ul>
+        <div class="key-fact" style="margin-top:12px">Inner planets (rocky): Mercury, Venus, Earth, Mars. Outer planets (gas giants): Jupiter, Saturn, Uranus, Neptune.</div>
+      </div>
+      <div class="card">
+        <h3>Orbital paths</h3>
+        <p>Planets travel in <strong>slightly elliptical (oval)</strong> orbits around the Sun. Gravity is the centripetal force keeping them in orbit. The closer a planet is to the Sun, the faster it orbits and the shorter its orbital period.</p>
+        <div class="key-fact">The further from the Sun → the longer the orbital period and the slower the orbital speed.</div>
+      </div>
+      <div class="card">
+        <h3>Comets</h3>
+        <p>Comets are icy bodies with <strong>highly elliptical orbits</strong>. They speed up as they approach the Sun (converting gravitational potential energy to kinetic energy) and slow down when they move away.</p>
+      </div>
+    </div>
+
+    <!-- Life cycle -->
+    <div class="detail-view" id="detail-lifecycle">
+      <button class="back-btn" onclick="closeTopic()">← All topics</button>
+      <span class="badge badge-coral">Life cycle of stars</span>
+      <div class="card">
+        <h3>Birth of a star</h3>
+        <div class="key-fact">All stars begin as a nebula — a cloud of dust and hydrogen gas pulled together by gravity.</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <h4>Nebula</h4>
+            <p>Cloud of dust and gas. Gravity pulls material inward, increasing temperature and pressure.</p>
+          </div>
+          <div class="tl-item">
+            <h4>Protostar</h4>
+            <p>The collapsing cloud heats up. Nuclear fusion begins when hot enough — the star "switches on".</p>
+          </div>
+          <div class="tl-item">
+            <h4>Main sequence star</h4>
+            <p>Stable stage lasting billions of years. Hydrogen fuses into helium. Inward gravity is balanced by outward radiation pressure from fusion. Our Sun is here now.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>End of life — small/medium stars (like our Sun)</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <h4>Red giant</h4>
+            <p>Hydrogen runs out. Star expands enormously as helium fusion begins.</p>
+          </div>
+          <div class="tl-item">
+            <h4>Planetary nebula</h4>
+            <p>Outer layers are expelled, leaving the hot dense core.</p>
+          </div>
+          <div class="tl-item">
+            <h4>White dwarf → Black dwarf</h4>
+            <p>The core cools slowly over billions of years. No fusion occurs. Eventually becomes a cold, dark object.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>End of life — massive stars</h3>
+        <div class="timeline">
+          <div class="tl-item">
+            <h4>Red supergiant</h4>
+            <p>Much larger expansion than a red giant. Heavier elements are fused.</p>
+          </div>
+          <div class="tl-item">
+            <h4>Supernova</h4>
+            <p>Catastrophic explosion — the most energetic event in the universe. Scatters heavy elements (iron, gold) into space, seeding new nebulae.</p>
+          </div>
+          <div class="tl-item">
+            <h4>Neutron star OR black hole</h4>
+            <p>If the remaining core is very massive, gravity is so strong that even light cannot escape — a black hole.</p>
+          </div>
+        </div>
+        <div class="key-fact">Heavy elements like iron and gold are only created in supernovae — we are literally made of stardust.</div>
+      </div>
+    </div>
+
+    <!-- Universe -->
+    <div class="detail-view" id="detail-universe">
+      <button class="back-btn" onclick="closeTopic()">← All topics</button>
+      <span class="badge badge-purple">The universe</span>
+      <div class="card">
+        <h3>Scale of the universe</h3>
+        <div class="key-fact">Our Sun is one of ~100 billion stars in the Milky Way. There are billions of galaxies in the observable universe.</div>
+        <p>Scale (smallest → largest): Moon → Earth → Solar System → Milky Way galaxy → Local Group → Observable Universe</p>
+      </div>
+      <div class="card">
+        <h3>The Big Bang theory</h3>
+        <p>The universe began approximately <strong>13.8 billion years ago</strong> from an extremely hot, dense single point. Space, time, matter and energy all originated at this moment.</p>
+        <ul class="content-list" style="margin-top:10px">
+          <li>The universe has been expanding and cooling ever since</li>
+          <li>Supported by evidence from red-shift observations</li>
+          <li>Also supported by cosmic microwave background radiation (CMBR)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cosmic microwave background radiation (CMBR)</h3>
+        <p>Weak microwave radiation detected uniformly from all directions in space. It is the remnant heat energy from the Big Bang, predicted by the theory and later discovered (Penzias &amp; Wilson, 1964). This provides very strong evidence for the Big Bang model.</p>
+      </div>
+    </div>
+
+    <!-- Orbits -->
+    <div class="detail-view" id="detail-orbits">
+      <button class="back-btn" onclick="closeTopic()">← All topics</button>
+      <span class="badge badge-teal">Orbits &amp; gravity</span>
+      <div class="card">
+        <h3>Circular orbits</h3>
+        <div class="key-fact">Gravity provides the centripetal force needed for circular orbital motion — it acts towards the centre of the orbit.</div>
+        <p>A planet in a circular orbit moves at <strong>constant speed</strong> but is constantly changing direction — so it is accelerating. This centripetal acceleration always points towards the Sun.</p>
+      </div>
+      <div class="card">
+        <h3>Effect of orbital radius</h3>
+        <p>For a <strong>larger orbital radius</strong>:</p>
+        <ul class="content-list" style="margin-top:8px">
+          <li>Orbital speed is <strong>lower</strong></li>
+          <li>Orbital period is <strong>longer</strong></li>
+          <li>The planet covers a greater distance at a slower speed</li>
+        </ul>
+        <div class="key-fact" style="margin-top:12px">Mercury's year = 88 days. Neptune's year = 165 Earth years.</div>
+      </div>
+      <div class="card">
+        <h3>Artificial satellites</h3>
+        <ul class="content-list">
+          <li><strong>Low Earth orbit (LEO)</strong>: 200–2000 km, fast orbit, used for imaging and research</li>
+          <li><strong>Geostationary orbit</strong>: ~36,000 km, 24-hour period, stays above same point on Earth — used for communications and TV</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Distance -->
+    <div class="detail-view" id="detail-distance">
+      <button class="back-btn" onclick="closeTopic()">← All topics</button>
+      <span class="badge badge-blue">Measuring space</span>
+      <div class="card">
+        <h3>Units of distance</h3>
+        <ul class="content-list">
+          <li><strong>Metres (m)</strong>: used in equations but impractical for space distances</li>
+          <li><strong>Astronomical Unit (AU)</strong>: average Earth–Sun distance ≈ 1.5 × 10¹¹ m. Useful within the solar system.</li>
+          <li><strong>Light year (ly)</strong>: distance light travels in one year ≈ 9.5 × 10¹⁵ m. Used for distances between stars and galaxies.</li>
+        </ul>
+        <div class="key-fact" style="margin-top:12px">Proxima Centauri (nearest star) is 4.2 light years away. Light from it left over 4 years ago.</div>
+      </div>
+      <div class="card">
+        <h3>Speed of light and looking back in time</h3>
+        <p>Light travels at <strong>3 × 10⁸ m/s</strong> in a vacuum. Because light takes time to reach us, looking at distant objects means we see them as they were in the past.</p>
+        <div class="key-fact">A galaxy 1 billion light years away is seen as it was 1 billion years ago — telescopes are time machines!</div>
+      </div>
+    </div>
+
+    <!-- Red-shift -->
+    <div class="detail-view" id="detail-redshift">
+      <button class="back-btn" onclick="closeTopic()">← All topics</button>
+      <span class="badge badge-coral">Red-shift &amp; Big Bang evidence</span>
+      <div class="card">
+        <h3>What is red-shift?</h3>
+        <p>When a light source moves <strong>away</strong> from an observer, the wavelength of its light appears <strong>stretched</strong>, shifting towards the red end of the spectrum. This is called red-shift.</p>
+        <div class="key-fact">All distant galaxies show red-shifted light → they are all moving away from us → the universe is expanding.</div>
+        <p style="margin-top:10px">The more distant the galaxy, the <strong>greater the red-shift</strong> — meaning more distant galaxies are receding faster (Hubble's Law).</p>
+      </div>
+      <div class="card">
+        <h3>Red-shift as evidence for the Big Bang</h3>
+        <ul class="content-list">
+          <li>Galaxies moving apart suggests everything was once closer together</li>
+          <li>Running time backwards, all matter converges on a single point</li>
+          <li>This supports the Big Bang as the origin of the universe</li>
+          <li>CMBR also independently supports this model</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Blue-shift</h3>
+        <p>A few nearby galaxies (e.g. Andromeda) show <strong>blue-shifted</strong> light — their light is compressed, meaning they are moving towards us. This happens where local gravitational attraction is stronger than the general expansion of space.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== QUIZ ===== -->
+  <div class="section" id="section-quiz">
+    <div class="section-head">
+      <h2>Practice questions</h2>
+      <p>Test yourself across all AQA Space Physics content.</p>
+    </div>
+
+    <div id="quiz-setup">
+      <div class="filter-row">
+        <button class="filter-btn active" onclick="selectDiff(this,'all')">All questions</button>
+        <button class="filter-btn" onclick="selectDiff(this,'easy')">Foundation tier</button>
+        <button class="filter-btn" onclick="selectDiff(this,'hard')">Higher tier</button>
+      </div>
+      <button class="start-btn" onclick="startQuiz()">Start quiz →</button>
+    </div>
+
+    <div id="quiz-area" style="display:none">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div id="q-display"></div>
+      <div class="q-footer">
+        <div class="score-display">Score: <strong id="score-display">0</strong> / <strong id="total-display">0</strong></div>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()" disabled>Next question →</button>
+      </div>
+    </div>
+
+    <div id="quiz-results" style="display:none"></div>
+  </div>
+
+  <!-- ===== EQUATIONS ===== -->
+  <div class="section" id="section-equations">
+    <div class="section-head">
+      <h2>Key equations</h2>
+      <p>Equations to know and apply for AQA Space Physics.</p>
+    </div>
+    <div class="eq-grid">
+      <div class="eq-card">
+        <span class="badge badge-blue">Orbital speed</span>
+        <div class="equation">v = 2πr / T</div>
+        <p><strong>v</strong> = orbital speed (m/s)<br><strong>r</strong> = orbital radius (m)<br><strong>T</strong> = orbital period (s)</p>
+        <div class="key-fact" style="margin-top:12px; font-size:12.5px">Earth: r = 1.5×10¹¹ m, T = 3.15×10⁷ s → v ≈ 30,000 m/s</div>
+      </div>
+      <div class="eq-card">
+        <span class="badge badge-teal">Speed / distance / time</span>
+        <div class="equation">distance = speed × time</div>
+        <p>Light travels at <strong>3 × 10⁸ m/s</strong>.<br>1 light year = 3×10⁸ × 3.15×10⁷ ≈ <strong>9.5 × 10¹⁵ m</strong></p>
+      </div>
+      <div class="eq-card">
+        <span class="badge badge-amber">Key values to memorise</span>
+        <ul>
+          <li>Speed of light: <strong>3 × 10⁸ m/s</strong></li>
+          <li>1 AU ≈ <strong>1.5 × 10¹¹ m</strong></li>
+          <li>1 light year ≈ <strong>9.5 × 10¹⁵ m</strong></li>
+          <li>Age of universe ≈ <strong>13.8 billion years</strong></li>
+          <li>Geostationary orbit ≈ <strong>36,000 km</strong></li>
+        </ul>
+      </div>
+      <div class="eq-card">
+        <span class="badge badge-purple">Red-shift relationship</span>
+        <div class="equation">distance ↑ → red-shift ↑ → speed ↑</div>
+        <p>This proportional relationship (Hubble's Law) shows the universe expands uniformly in all directions. It provides key evidence for the Big Bang.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GLOSSARY ===== -->
+  <div class="section" id="section-glossary">
+    <div class="section-head">
+      <h2>Key terms</h2>
+      <p>Search or scroll through essential Space Physics vocabulary.</p>
+    </div>
+    <input class="glossary-search" type="text" placeholder="Search terms..." oninput="filterGlossary(this.value)" id="glossary-search">
+    <div class="card" style="padding: 0.5rem 1.5rem;">
+      <div class="glossary-list" id="glossary-list"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const GLOSSARY = [
+  { term: "Nebula", def: "A cloud of gas (mainly hydrogen) and dust in space. The starting point for star formation.", tag: "Stars" },
+  { term: "Protostar", def: "An early stage of star formation where a collapsing nebula heats up. Nuclear fusion has not yet begun.", tag: "Stars" },
+  { term: "Main sequence star", def: "A stable star where inward gravity is balanced by outward radiation pressure from nuclear fusion of hydrogen into helium. Our Sun is currently a main sequence star.", tag: "Stars" },
+  { term: "Red giant", def: "An expanded star that has used up its core hydrogen. Outer layers expand enormously while helium fusion begins in the core.", tag: "Stars" },
+  { term: "Red supergiant", def: "The expanded end stage of a massive star — much larger than a red giant.", tag: "Stars" },
+  { term: "White dwarf", def: "The dense, hot remnant core left after a medium-sized star sheds its outer layers. No longer undergoes fusion. Slowly cools.", tag: "Stars" },
+  { term: "Black dwarf", def: "The theoretical cold, dark final stage of a white dwarf after it has cooled completely. None are thought to exist yet — the universe isn't old enough.", tag: "Stars" },
+  { term: "Supernova", def: "The catastrophic explosion of a massive star at the end of its life. Releases enormous energy and scatters heavy elements into space.", tag: "Stars" },
+  { term: "Neutron star", def: "The incredibly dense remnant left after a supernova — composed almost entirely of neutrons. One teaspoon would weigh billions of tonnes.", tag: "Stars" },
+  { term: "Black hole", def: "An object so dense that its escape velocity exceeds the speed of light — nothing, not even light, can escape its gravitational pull.", tag: "Stars" },
+  { term: "Nuclear fusion", def: "The process in stars where lighter nuclei (e.g. hydrogen) combine under extreme heat and pressure to form heavier nuclei (e.g. helium), releasing large amounts of energy.", tag: "Stars" },
+  { term: "Red-shift", def: "The increase in wavelength (stretch towards red) of light from a source moving away from the observer. All distant galaxies show red-shift, indicating the universe is expanding.", tag: "Big Bang" },
+  { term: "Blue-shift", def: "The decrease in wavelength (compression towards blue) of light from a source moving towards the observer. Seen in a few nearby galaxies.", tag: "Big Bang" },
+  { term: "Big Bang", def: "The theory that the universe began approximately 13.8 billion years ago from an extremely hot, dense single point. All matter, energy, space and time originated at this event.", tag: "Big Bang" },
+  { term: "CMBR", def: "Cosmic Microwave Background Radiation — weak microwave radiation detected uniformly from all directions in space. It is remnant energy from the Big Bang and provides strong evidence for the theory.", tag: "Big Bang" },
+  { term: "Hubble's Law", def: "The observation that recession speed of galaxies is proportional to their distance. More distant galaxies move away faster, showing the universe is expanding uniformly.", tag: "Big Bang" },
+  { term: "Light year", def: "The distance light travels in one year ≈ 9.5 × 10¹⁵ m. Used for measuring distances between stars and galaxies.", tag: "Distance" },
+  { term: "Astronomical Unit (AU)", def: "The average distance between the Earth and the Sun ≈ 1.5 × 10¹¹ m. Used for distances within the solar system.", tag: "Distance" },
+  { term: "Orbital period", def: "The time taken for one complete orbit. Increases with orbital radius — planets further from the Sun have longer years.", tag: "Orbits" },
+  { term: "Centripetal force", def: "A force directed towards the centre of a circular path that keeps an object in circular motion. In planetary orbits, this force is provided by gravity.", tag: "Orbits" },
+  { term: "Geostationary orbit", def: "An orbit at ~36,000 km where the satellite's orbital period equals Earth's rotation period (24 hours), so it remains above the same point on Earth's surface.", tag: "Orbits" },
+  { term: "Asteroid", def: "A rocky body orbiting the Sun, most found in the asteroid belt between Mars and Jupiter.", tag: "Solar System" },
+  { term: "Comet", def: "An icy body with a highly elliptical orbit around the Sun. Speeds up near the Sun as gravitational PE converts to KE.", tag: "Solar System" },
+  { term: "Galaxy", def: "A vast collection of stars, gas, and dust bound together by gravity. The Milky Way contains approximately 100 billion stars.", tag: "Universe" },
+  { term: "Protoplanetary disc", def: "A rotating disc of gas and dust around a young star from which planets form.", tag: "Solar System" },
+];
+
+const TAG_COLOURS = { Stars: 'badge-coral', 'Big Bang': 'badge-purple', Distance: 'badge-blue', Orbits: 'badge-teal', 'Solar System': 'badge-amber', Universe: 'badge-green' };
+
+function buildGlossary(filter = '') {
+  const list = document.getElementById('glossary-list');
+  const f = filter.toLowerCase();
+  const items = GLOSSARY.filter(g => !f || g.term.toLowerCase().includes(f) || g.def.toLowerCase().includes(f));
+  list.innerHTML = items.map(g => `
+    <div class="glossary-item">
+      <div class="g-term">${g.term}<span class="g-tag ${TAG_COLOURS[g.tag] || ''}" style="background:none;padding:0;border:none;">${g.tag}</span></div>
+      <div class="g-def">${g.def}</div>
+    </div>
+  `).join('');
+  if (!items.length) list.innerHTML = '<p style="padding:1rem 0;color:var(--text-dim)">No matching terms found.</p>';
+}
+
+function filterGlossary(v) { buildGlossary(v); }
+
+buildGlossary();
+
+const QUESTIONS = [
+  { q: "What force keeps planets in orbit around the Sun?", opts: ["Magnetism", "Friction", "Gravity", "Electrostatic force"], ans: 2, exp: "Gravity acts as the centripetal force, pulling planets towards the Sun and keeping them in their orbital paths.", diff: "easy", topic: "Orbits" },
+  { q: "What is a light year?", opts: ["The time it takes light to travel from the Sun to Earth", "The distance light travels in one year", "One billion kilometres", "The wavelength of visible light"], ans: 1, exp: "A light year is a unit of distance — approximately 9.5 × 10¹⁵ metres — the distance light travels in one year.", diff: "easy", topic: "Distance" },
+  { q: "Which stage comes immediately AFTER a main sequence star (like our Sun) runs out of hydrogen?", opts: ["Protostar", "White dwarf", "Red giant", "Black hole"], ans: 2, exp: "When a star like the Sun exhausts its hydrogen fuel, it expands dramatically to become a red giant as helium fusion begins.", diff: "easy", topic: "Stars" },
+  { q: "What does red-shift in distant galaxies tell us?", opts: ["Galaxies are spinning very fast", "Galaxies are moving away from us", "Galaxies are getting hotter", "Galaxies are all the same age"], ans: 1, exp: "Red-shifted light from distant galaxies indicates their light wavelengths are stretched because they're moving away from us — evidence the universe is expanding.", diff: "easy", topic: "Red-shift" },
+  { q: "Where is the asteroid belt found in our solar system?", opts: ["Between Earth and Mars", "Between Mars and Jupiter", "Beyond Neptune", "In orbit around Jupiter"], ans: 1, exp: "The asteroid belt is located between Mars and Jupiter, containing rocky debris left over from the formation of the solar system.", diff: "easy", topic: "Solar System" },
+  { q: "Approximately how old is the universe?", opts: ["4.5 billion years", "13.8 billion years", "100 billion years", "13.8 million years"], ans: 1, exp: "According to the Big Bang theory, the universe began approximately 13.8 billion years ago.", diff: "easy", topic: "Big Bang" },
+  { q: "What happens to a massive star after a supernova?", opts: ["It becomes a white dwarf", "It becomes a red giant again", "It becomes a neutron star or black hole", "It becomes a protostar"], ans: 2, exp: "After a supernova, the remnant core of a massive star collapses to form either a neutron star, or — if massive enough — a black hole.", diff: "easy", topic: "Stars" },
+  { q: "A planet is placed at a greater distance from the Sun. What happens to its orbital speed?", opts: ["Orbital speed increases", "Orbital speed decreases", "Orbital speed stays the same", "Orbital speed doubles"], ans: 1, exp: "Planets further from the Sun orbit more slowly. Greater orbital radius means lower orbital speed and a longer orbital period.", diff: "easy", topic: "Orbits" },
+  { q: "What type of radiation is cosmic microwave background radiation (CMBR)?", opts: ["X-rays from ancient supernovae", "Remnant microwave radiation from the Big Bang", "Radio waves from distant galaxies", "Infrared from cooling stars"], ans: 1, exp: "CMBR is weak microwave radiation detected uniformly from all directions in space — it is leftover thermal energy from the Big Bang and provides strong evidence for the theory.", diff: "hard", topic: "Big Bang" },
+  { q: "A galaxy 500 million light years away shows greater red-shift than one 100 million light years away. What does this suggest?", opts: ["More distant galaxies move away faster", "More distant galaxies are older", "More distant galaxies are smaller", "More distant galaxies are hotter"], ans: 0, exp: "Greater red-shift with greater distance (Hubble's Law) tells us that more distant galaxies recede faster — consistent with the uniform expansion of space after the Big Bang.", diff: "hard", topic: "Red-shift" },
+  { q: "Using v = 2πr/T, calculate the orbital speed of a moon with orbital radius 4.2 × 10⁸ m and period 1.5 × 10⁶ s.", opts: ["Approximately 1760 m/s", "Approximately 3500 m/s", "Approximately 880 m/s", "Approximately 12,600 m/s"], ans: 0, exp: "v = 2π × 4.2×10⁸ / 1.5×10⁶ = 2.64×10⁹ / 1.5×10⁶ ≈ 1760 m/s. Always substitute into the equation carefully.", diff: "hard", topic: "Orbits" },
+  { q: "Why is our Sun stable during its main sequence stage?", opts: ["It is the right distance from Earth", "Inward gravitational force is balanced by outward radiation pressure from fusion", "It is surrounded by planets which stabilise it", "It rotates at the correct speed"], ans: 1, exp: "A main sequence star is stable because inward gravitational collapse is balanced by outward radiation pressure from nuclear fusion in the core — a condition called hydrostatic equilibrium.", diff: "hard", topic: "Stars" },
+  { q: "Why does a comet speed up as it approaches the Sun?", opts: ["The Sun's magnetic field attracts it", "It loses mass and becomes lighter", "Gravitational potential energy converts to kinetic energy", "The solar wind pushes it forward"], ans: 2, exp: "As the comet falls towards the Sun along its elliptical orbit, gravitational potential energy decreases and kinetic energy increases — so it moves faster.", diff: "hard", topic: "Solar System" },
+  { q: "What is the key difference between a geostationary satellite and a low Earth orbit (LEO) satellite?", opts: ["Geostationary satellites are physically larger", "Geostationary satellites orbit once every 24 h, staying above the same point; LEO satellites orbit faster at lower altitude", "LEO satellites are only used for GPS", "There is no significant practical difference"], ans: 1, exp: "Geostationary satellites at ~36,000 km orbit once per 24 hours, staying fixed above one location — ideal for TV/communications. LEO satellites are lower (~200–2000 km), faster, with shorter periods.", diff: "hard", topic: "Orbits" },
+];
+
+let currentQs = [], qIdx = 0, score = 0, answered = false, selDiff = 'all';
+
+function showSection(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  const names = ['topics','quiz','equations','glossary'];
+  document.querySelectorAll('.nav-btn')[names.indexOf(name)].classList.add('active');
+  if (name === 'quiz') resetQuizUI();
+}
+
+function resetQuizUI() {
+  document.getElementById('quiz-setup').style.display = '';
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+}
+
+function showTopic(id) {
+  document.getElementById('overview').classList.add('hidden');
+  document.querySelectorAll('.detail-view').forEach(d => d.classList.remove('active'));
+  document.getElementById('detail-' + id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function closeTopic() {
+  document.querySelectorAll('.detail-view').forEach(d => d.classList.remove('active'));
+  document.getElementById('overview').classList.remove('hidden');
+}
+
+function selectDiff(btn, diff) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  selDiff = diff;
+}
+
+function startQuiz() {
+  let pool = selDiff === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.diff === selDiff);
+  currentQs = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
+  qIdx = 0; score = 0; answered = false;
+  document.getElementById('quiz-setup').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+  document.getElementById('quiz-area').style.display = '';
+  document.getElementById('score-display').textContent = '0';
+  document.getElementById('total-display').textContent = '0';
+  renderQ();
+}
+
+const LETTERS = ['A','B','C','D'];
+
+function renderQ() {
+  if (qIdx >= currentQs.length) { showResults(); return; }
+  answered = false;
+  const q = currentQs[qIdx];
+  document.getElementById('progress-fill').style.width = ((qIdx / currentQs.length) * 100) + '%';
+  document.getElementById('next-btn').disabled = true;
+  document.getElementById('total-display').textContent = qIdx;
+
+  const diffBadge = q.diff === 'hard'
+    ? '<span class="badge badge-coral" style="margin:0;font-size:10px;padding:3px 8px;">Higher</span>'
+    : '<span class="badge badge-teal" style="margin:0;font-size:10px;padding:3px 8px;">Foundation</span>';
+  const topicBadge = `<span class="badge badge-blue" style="margin:0;font-size:10px;padding:3px 8px;">${q.topic}</span>`;
+
+  let html = `<div class="question-card">
+    <div class="q-meta">
+      <span class="q-num">Q${qIdx + 1} of ${currentQs.length}</span>
+      ${topicBadge} ${diffBadge}
+    </div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">`;
+  q.opts.forEach((opt, i) => {
+    html += `<button class="option-btn" id="opt-${i}" onclick="selectAnswer(${i})">
+      <span class="option-letter">${LETTERS[i]}</span>
+      <span>${opt}</span>
+    </button>`;
+  });
+  html += `</div><div id="feedback"></div></div>`;
+  document.getElementById('q-display').innerHTML = html;
+}
+
+function selectAnswer(i) {
+  if (answered) return;
+  answered = true;
+  const q = currentQs[qIdx];
+  const correct = i === q.ans;
+  if (correct) score++;
+  document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.ans) btn.classList.add(correct && idx === i ? 'correct' : 'reveal-correct');
+    if (idx === i && !correct) btn.classList.add('incorrect');
+  });
+  document.getElementById('feedback').innerHTML = `<div class="feedback ${correct ? 'correct' : 'incorrect'}">
+    ${correct ? '✓ Correct! ' : '✗ Not quite — '} ${q.exp}
+  </div>`;
+  document.getElementById('score-display').textContent = score;
+  document.getElementById('total-display').textContent = qIdx + 1;
+  document.getElementById('next-btn').disabled = false;
+}
+
+function nextQuestion() {
+  qIdx++;
+  renderQ();
+}
+
+function showResults() {
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('quiz-results').style.display = '';
+  const pct = Math.round((score / currentQs.length) * 100);
+  const title = pct >= 80 ? 'Excellent work! 🎉' : pct >= 60 ? 'Good effort!' : 'Keep revising!';
+  const sub = pct >= 80 ? 'You have a strong grasp of this topic. Challenge yourself with Higher tier questions.' : pct >= 60 ? 'You\'re on the right track — review the topics you found tricky and try again.' : 'Head back to the Topics section to review the content, then give it another go.';
+
+  document.getElementById('quiz-results').innerHTML = `
+    <div class="results-screen">
+      <div class="score-ring">
+        <span class="score-big">${score}/${currentQs.length}</span>
+        <span class="score-label">correct</span>
+      </div>
+      <h2>${title}</h2>
+      <p class="sub">${sub}</p>
+      <div class="results-btns">
+        <button class="ghost-btn" onclick="startQuiz()">Try again</button>
+        <button class="start-btn" onclick="showSection('topics')">Review topics →</button>
+      </div>
+    </div>`;
+}
+</script>
+</body>
+</html>
